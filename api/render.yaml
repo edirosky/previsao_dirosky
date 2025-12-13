@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: previsao-dirosky-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: COLLECTOR_API_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: previsao-dirosky-db
+          property: connectionString
+    autoDeploy: true
